@@ -7,13 +7,14 @@
 <meta name="description" content="Rohith Thota: data engineer, automation and applied AI. Erlangen, Germany.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@400;500;600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Dark teal + amber. Sections are pipeline stages; a stage meter on the right follows the scroll. */
 :root{
-  --bg:#121417; --panel:#1a1d22; --wall:#21252c; --ink:#e6edf3; --dim:#9aa7b4; --faint:#748293; --line:#2a2f37;
-  --accent:#4f8cff; --accent-ink:#ffffff; --accent-text:#6fa1ff;
-  --k1:#4f8cff; --k2:#22c3ee; --k3:#f5a524;
+  --bg:#0a0f24; --panel:#121a3a; --wall:#1a2450; --ink:#f3f5ff; --dim:#aab3d6; --faint:#7d88b3; --line:#263170;
+  --accent:#e5343a; --accent-ink:#ffffff; --accent-text:#ff5a5f;
+  --k1:#2f5bff; --k2:#e5343a; --k3:#ffd23f; --web:rgba(220,228,255,.16); --pop:#ffd23f; --edge:#000;
+  --comic:"Bangers", "Barlow", system-ui, sans-serif;
   --frame:max(clamp(16px, 4vw, 48px), calc((100% - 1240px) / 2));
   --ease:cubic-bezier(.16, 1, .3, 1);
   --display:"Barlow", ui-sans-serif, system-ui, sans-serif;
@@ -21,13 +22,13 @@
   color-scheme:dark;
 }
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
-  --bg:#f4f6f8; --panel:#ffffff; --wall:#e2e7ec; --ink:#121a24; --dim:#4d5a68; --faint:#6b7886; --line:#d6dde4;
-  --accent:#2f6fe0; --accent-ink:#ffffff; --accent-text:#2459b8;
-  --k1:#3d7bf0; --k2:#1aa9cf; --k3:#e0901a; color-scheme:light }}
+  --bg:#f7f3ea; --panel:#ffffff; --wall:#e9e3d6; --ink:#10142a; --dim:#454b66; --faint:#6b7088; --line:#d9d2c2;
+  --accent:#d42a2f; --accent-ink:#ffffff; --accent-text:#b81f24;
+  --k1:#2446d8; --k2:#d42a2f; --k3:#f2b705; --web:rgba(16,20,42,.12); --pop:#f2b705; --edge:#10142a; color-scheme:light }}
 :root[data-theme="light"]{
-  --bg:#f4f6f8; --panel:#ffffff; --wall:#e2e7ec; --ink:#121a24; --dim:#4d5a68; --faint:#6b7886; --line:#d6dde4;
-  --accent:#2f6fe0; --accent-ink:#ffffff; --accent-text:#2459b8;
-  --k1:#3d7bf0; --k2:#1aa9cf; --k3:#e0901a; color-scheme:light }
+  --bg:#f7f3ea; --panel:#ffffff; --wall:#e9e3d6; --ink:#10142a; --dim:#454b66; --faint:#6b7088; --line:#d9d2c2;
+  --accent:#d42a2f; --accent-ink:#ffffff; --accent-text:#b81f24;
+  --k1:#2446d8; --k2:#d42a2f; --k3:#f2b705; --web:rgba(16,20,42,.12); --pop:#f2b705; --edge:#10142a; color-scheme:light }
 
 *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
@@ -52,13 +53,13 @@ a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-o
 /* hero */
 .hero{min-height:100svh; display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); align-items:center; gap:2rem; padding-block:96px 48px}
 .hero-l{display:flex; flex-direction:column; gap:1.4rem}
-.eyebrow{color:var(--accent-text); font-weight:600; font-size:.95rem}
-.word{font-weight:700; font-size:clamp(5rem, 13vw, 10.5rem); line-height:.8; letter-spacing:-.045em}
+.eyebrow{align-self:flex-start; font-family:var(--comic); font-size:1.25rem; letter-spacing:.06em; color:#10142a; background:var(--pop); padding:.15rem .7rem; border:2px solid var(--edge); box-shadow:3px 3px 0 var(--edge); transform:rotate(-2deg)}
+.word{margin-bottom:.12em; text-shadow:5px 5px 0 var(--k1), 10px 10px 0 var(--k2); font-weight:700; font-size:clamp(5rem, 13vw, 10.5rem); line-height:.8; letter-spacing:-.045em}
 .word span{display:block}
 .dot{display:inline-block; width:.17em; height:.17em; border-radius:50%; background:var(--accent); margin-left:.03em}
 .lede{color:var(--dim); font-size:clamp(1.1rem, 1.6vw, 1.32rem); line-height:1.6; max-width:24em}
 .ctas{display:flex; align-items:center; flex-wrap:wrap; gap:1.2rem}
-.btn{display:inline-flex; align-items:center; gap:.6rem; background:var(--accent); color:var(--accent-ink); font-weight:600; font-size:1.05rem; text-decoration:none; padding:.75rem 1.35rem; border-radius:6px; transition:transform .3s var(--ease)}
+.btn{border:2px solid var(--edge); box-shadow:4px 4px 0 var(--edge); display:inline-flex; align-items:center; gap:.6rem; background:var(--accent); color:var(--accent-ink); font-weight:600; font-size:1.05rem; text-decoration:none; padding:.75rem 1.35rem; border-radius:6px; transition:transform .3s var(--ease)}
 .btn:hover{transform:translateY(-2px)}
 .link{font-weight:500; font-size:1.1rem; color:var(--dim)}
 .legend{display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; font-weight:600; font-size:.78rem; color:var(--dim)}
@@ -82,14 +83,14 @@ a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-o
 @media (max-width:1100px){ .meter{display:none} }
 
 /* strata band between sections */
-.strata{display:grid; grid-template-columns:repeat(48, 1fr); height:26px}
-.strata i{display:block; opacity:.75}
+.strata{display:block; height:70px; position:relative}
+.strata svg{display:block; width:100%; height:100%}
 
 /* sections */
 section{padding-block:clamp(72px, 10vw, 128px)}
 section > .frame{display:flex; flex-direction:column; gap:1.6rem; padding-right:max(var(--frame), 150px)}
 @media (max-width:1100px){ section > .frame{padding-right:var(--frame)} }
-.label{font-weight:600; font-size:.95rem; color:var(--accent-text)}
+.label{align-self:flex-start; font-family:var(--comic); font-size:1.3rem; letter-spacing:.06em; color:#10142a; background:var(--pop); padding:.1rem .7rem; border:2px solid var(--edge); box-shadow:3px 3px 0 var(--edge); transform:rotate(-1.5deg)}
 h2{font-weight:700; font-size:clamp(2.6rem, 6vw, 4.6rem); line-height:.95; letter-spacing:-.035em}
 .intro{font-family:var(--body); color:var(--dim); font-size:1.08rem; max-width:62ch}
 
@@ -177,6 +178,19 @@ a.role:hover .arrow{background:var(--accent); color:var(--accent-ink); border-co
   .hero{grid-template-columns:1fr; min-height:auto; padding-top:104px}
   .hero-r{order:2}
 }
+
+/* spider-web theme */
+.webbg{position:absolute; pointer-events:none; z-index:0; color:var(--web)}
+.webbg svg{display:block; width:100%; height:100%}
+main, section, .hero{position:relative}
+.hero > :not(.webbg), section > .frame{position:relative; z-index:1}
+.webbg{position:absolute!important}
+.slab, .role, .job, .steps li{border-width:2px; box-shadow:5px 5px 0 rgba(0,0,0,.45)}
+:root[data-theme="light"] .slab, :root[data-theme="light"] .role, :root[data-theme="light"] .job, :root[data-theme="light"] .steps li{box-shadow:5px 5px 0 rgba(16,20,42,.18)}
+.pill, .slab .n{font-family:var(--comic); letter-spacing:.05em; font-size:.95rem; background:var(--pop); color:#10142a; border:2px solid var(--edge)}
+.win{font-family:var(--comic); letter-spacing:.05em; font-size:.85rem; background:var(--pop); color:#10142a; border:1.5px solid var(--edge)}
+.box span{font-family:var(--comic); letter-spacing:.05em; font-size:.9rem}
+h2{font-style:italic}
 </style>
 </head>
 <body>
@@ -392,12 +406,32 @@ const root=document.documentElement, css=n=>getComputedStyle(root).getPropertyVa
 // strata bands
 function rnd(seed){return()=>{seed=(seed*1664525+1013904223)>>>0; return seed/4294967296}}
 function paintStrata(){
-  const ks=[css('--k1'),css('--k2'),css('--k3')];
+  const ink=css('--dim');
   document.querySelectorAll('.strata').forEach((el,j)=>{
-    const r=rnd(7+j*31); el.innerHTML='';
-    for(let i=0;i<48;i++){const d=document.createElement('i'); d.style.background=ks[Math.floor(r()*3)]; d.style.opacity=(0.45+r()*0.45).toFixed(2); el.appendChild(d)}
+    const r=rnd(7+j*31); let d='';
+    const pts=[0]; while(pts[pts.length-1]<1000) pts.push(pts[pts.length-1]+120+r()*160);
+    for(let i=0;i<pts.length-1;i++){ const a=pts[i], b=pts[i+1], sag=18+r()*26;
+      d+=`M${a},8 Q${(a+b)/2},${8+sag} ${b},8 `; d+=`M${a},22 Q${(a+b)/2},${22+sag*.9} ${b},22 `;
+      if(r()<.5){ const x=(a+b)/2+(r()-.5)*40; d+=`M${x},${8+sag*.8} L${x},${40+r()*26} `; } }
+    el.innerHTML=`<svg viewBox="0 0 1000 70" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="${ink}" stroke-width="1.4" vector-effect="non-scaling-stroke" opacity=".55"/></svg>`;
   });
 }
+// big webs in the background (original drawing, radial spokes + rings)
+function webSVG(cx,cy,R0,spokes,rings,seed){
+  const r=rnd(seed); let d=''; const ang=[];
+  for(let i=0;i<spokes;i++){ const a=(i/spokes)*Math.PI*2+(r()-.5)*.15; ang.push(a); d+=`M${cx},${cy} L${cx+Math.cos(a)*R0},${cy+Math.sin(a)*R0} `; }
+  for(let k=1;k<=rings;k++){ const rr=R0*k/rings; for(let i=0;i<spokes;i++){ const a=ang[i], b=ang[(i+1)%spokes], m=(a+b+(i===spokes-1?Math.PI*2:0))/2, sag=rr*.86;
+      d+=`M${cx+Math.cos(a)*rr},${cy+Math.sin(a)*rr} Q${cx+Math.cos(m)*sag},${cy+Math.sin(m)*sag} ${cx+Math.cos(b)*rr},${cy+Math.sin(b)*rr} `; } }
+  return `<svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+}
+function placeWebs(){
+  document.querySelectorAll('.webbg').forEach(e=>e.remove());
+  const add=(host,style,cx,cy,R0,sp,rg,seed)=>{ const w=document.createElement('div'); w.className='webbg'; w.setAttribute('aria-hidden','true'); w.style.cssText=style; w.innerHTML=webSVG(cx,cy,R0,sp,rg,seed); host.prepend(w) };
+  add(document.querySelector('.hero'),'top:-40px; right:-120px; width:min(980px,90vw); height:900px;',1000,0,1000,14,10,3);
+  add(document.querySelector('.hero'),'bottom:-60px; left:-200px; width:520px; height:520px; opacity:.7',0,1000,1000,10,7,9);
+  document.querySelectorAll('section').forEach((sec,i)=>add(sec, i%2?'top:0; left:0; width:360px; height:360px;':'top:0; right:0; width:360px; height:360px;', i%2?0:1000, 0, 1000, 9, 6, 20+i));
+}
+placeWebs();
 paintStrata();
 
 // copy email
@@ -457,11 +491,25 @@ function tag(x,y,text,bg,fg){
   g.font='600 22px Barlow, sans-serif'; const w=g.measureText(text).width+20;
   g.fillStyle=bg; g.beginPath(); g.roundRect(x,y-17,w,34,6); g.fill(); g.fillStyle=fg; g.textBaseline='middle'; g.fillText(text,x+10,y+1);
 }
-function claw(x,top,y,open,color){
-  g.strokeStyle=color; g.lineWidth=3; g.beginPath(); g.moveTo(x,top); g.lineTo(x,y-26); g.stroke();
-  g.fillStyle=css('--bg'); g.beginPath(); g.roundRect(x-18,y-30,36,20,4); g.fill(); g.stroke();
-  const o=10+open*12;
-  g.beginPath(); g.moveTo(x-8,y-10); g.lineTo(x-o-6,y+14); g.lineTo(x-o,y+38); g.moveTo(x+8,y-10); g.lineTo(x+o+6,y+14); g.lineTo(x+o,y+38); g.moveTo(x,y-10); g.lineTo(x,y+30); g.stroke();
+// small original spider: two body parts + 8 legs, hanging on a thread
+function spider(c,x,top,y,sc,phase,thread,body){
+  c.strokeStyle=thread; c.lineWidth=Math.max(1,1.6*sc); c.beginPath(); c.moveTo(x,top); c.lineTo(x,y-14*sc); c.stroke();
+  c.strokeStyle=body; c.lineWidth=2.4*sc; c.lineCap='round';
+  for(const sd of [-1,1]) for(let i=0;i<4;i++){
+    const ay=y-4*sc+i*5*sc, w=Math.sin(phase+i*1.3)*3*sc;
+    c.beginPath(); c.moveTo(x+sd*5*sc,ay); c.quadraticCurveTo(x+sd*(16+i*2)*sc, ay-(10-i*4)*sc+w, x+sd*(22+i*3)*sc, ay+(6+i*3)*sc); c.stroke();
+  }
+  c.fillStyle=body; c.beginPath(); c.ellipse(x,y+8*sc,9*sc,12*sc,0,0,Math.PI*2); c.fill();
+  c.beginPath(); c.arc(x,y-8*sc,6.5*sc,0,Math.PI*2); c.fill();
+  c.fillStyle='#fff'; c.beginPath(); c.ellipse(x-2.6*sc,y-9*sc,1.8*sc,2.6*sc,-.3,0,Math.PI*2); c.ellipse(x+2.6*sc,y-9*sc,1.8*sc,2.6*sc,.3,0,Math.PI*2); c.fill();
+  c.lineCap='butt';
+}
+function claw(x,top,y,open,color){ spider(g,x,top,y,1.6,T/8,color,css('--k2')) }
+function burst(x,y,text){
+  g.save(); g.translate(x,y); g.rotate(-.12);
+  g.fillStyle=css('--pop'); g.strokeStyle='#000'; g.lineWidth=3; g.beginPath();
+  for(let i=0;i<22;i++){ const a=i/22*Math.PI*2, r=i%2?46:70; g.lineTo(Math.cos(a)*r*1.5, Math.sin(a)*r*.8) } g.closePath(); g.fill(); g.stroke();
+  g.fillStyle='#10142a'; g.font='44px Bangers, Barlow, sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(text,0,2); g.restore(); g.textAlign='left';
 }
 const SCEN=[
  {tag:'3 rows · needs review', red:false, tick:'Batch: <b>3 records</b> failed validation. Send them to <em>review</em> before loading.'},
@@ -497,6 +545,8 @@ function drawHeap(){
   const gx=carry? s[0]+(d[0]-s[0])*ease : d[0]+(s[0]-d[0])*ease;
   const low=Math.min(s[1],d[1])-60, gy=low-Math.sin(ease*Math.PI)*60;
   if(carry) cubeAt(gx,gy+44,K[2]);
+  if(ph>.5&&ph<.62) burst(s[0]-40,s[1]-150,'THWIP!');
+  if(ph>.94) burst(d[0]+30,d[1]-150,'LOADED!');
   claw(gx,0,gy,carry?0:1,ink);
   // second idle gripper
   claw(220,0,150+Math.sin(T/60)*10,1,css('--faint'));
@@ -550,10 +600,7 @@ function drawBedrock(){
   }
   gridDraw(c,0,60,w,L);
   // gripper landing in the middle
-  const gx=W*0.61; c.strokeStyle=css('--ink'); c.lineWidth=2; c.beginPath(); c.moveTo(gx,0); c.lineTo(gx,92); c.stroke();
-  c.fillStyle=css('--bg'); c.beginPath(); c.roundRect(gx-12,92,24,14,3); c.fill(); c.stroke();
-  c.beginPath(); c.moveTo(gx-6,106); c.lineTo(gx-12,122); c.lineTo(gx-8,136); c.moveTo(gx+6,106); c.lineTo(gx+12,122); c.lineTo(gx+8,136); c.stroke();
-  isoBlock(c,gx,126,w*.8,w*.4,A);
+  const gx=W*0.61; isoBlock(c,gx,150,w*.8,w*.4,A); spider(c,gx,0,112,1.1,0,css('--ink'),css('--k2'));
 }
 // ---- page-long cable with a gripper that spills blocks while you scroll ----
 const cab=document.getElementById('cable'), cc=cab.getContext('2d');
@@ -570,9 +617,7 @@ function cableLoop(){
   if(on){
     const x=cableX(), y=gy*H, ink=css('--ink'), K=[css('--k1'),css('--k2'),css('--k3'),css('--accent')];
     cc.globalAlpha=0.55; cc.strokeStyle=ink; cc.lineWidth=1.5; cc.beginPath(); cc.moveTo(x,0); cc.lineTo(x,y); cc.stroke(); cc.globalAlpha=1;
-    cc.lineWidth=2; cc.fillStyle=css('--bg'); cc.beginPath(); cc.roundRect(x-11,y,22,13,3); cc.fill(); cc.stroke();
-    const o=Math.abs(vel)>2?8:4;
-    cc.beginPath(); cc.moveTo(x-5,y+13); cc.lineTo(x-o-6,y+28); cc.lineTo(x-o-2,y+40); cc.moveTo(x+5,y+13); cc.lineTo(x+o+6,y+28); cc.lineTo(x+o+2,y+40); cc.moveTo(x,y+13); cc.lineTo(x,y+34); cc.stroke();
+    spider(cc,x,y-1,y+14,0.9,performance.now()/120*(Math.abs(vel)>1.5?3:1),ink,css('--k2'));
     if(!reduce && Math.abs(vel)>1.5 && parts.length<160){ for(let i=0;i<2;i++) parts.push({x:x+(Math.random()-.5)*10, y:y+36, vx:(Math.random()-.5)*1.2, vy:Math.random()*1.5+.5, c:K[Math.floor(Math.random()*4)], s:5+Math.random()*4, a:1}) }
   }
   parts=parts.filter(p=>p.a>0.03 && p.y<H+20);
