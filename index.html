@@ -65,7 +65,7 @@ a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-o
 .legend{display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; font-weight:600; font-size:.78rem; color:var(--dim)}
 .legend i{display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:.45rem; vertical-align:-1px}
 .hero-r{display:flex; flex-direction:column; gap:.6rem; align-items:center}
-#heap{width:100%; max-width:640px; height:auto; aspect-ratio:640 / 560; display:block}
+#heap{width:100%; max-width:700px; height:auto; aspect-ratio:1280 / 1300; display:block}
 .ticker{font-family:var(--body); font-size:.92rem; color:var(--dim); text-align:center}
 .ticker b{color:var(--k3)} .ticker em{font-style:normal; font-weight:600; color:var(--k1)}
 .pause{font:inherit; font-weight:600; font-size:.92rem; color:var(--dim); background:none; border:0; border-bottom:1px solid var(--faint); cursor:pointer; margin-left:.8rem; padding:0 0 1px}
@@ -234,7 +234,7 @@ h2{font-style:italic}
       <div class="legend"><span><i style="background:var(--k1)"></i>raw records</span><span><i style="background:var(--k2)"></i>validated</span><span><i style="background:var(--k3)"></i>needs review</span></div>
     </div>
     <div class="hero-r">
-      <canvas id="heap" width="1280" height="1120" aria-label="Animated isometric pile of data blocks. A gripper picks a block flagged for review and moves it to the validated zone."></canvas>
+      <canvas id="heap" width="1280" height="1300" aria-label="Animated isometric pile of data blocks. A gripper picks a block flagged for review and moves it to the validated zone."></canvas>
       <p class="ticker"><span id="tick">Batch: <b>3 records</b> failed validation. Send them to <em>review</em> before loading.</span><button class="pause" id="pause" type="button">Pause demo</button></p>
     </div>
   </div>
@@ -455,41 +455,43 @@ document.getElementById('copy').onclick=async()=>{
   addEventListener('scroll',upd,{passive:true}); upd();
 })();
 
-// isometric data heap with a gripper
+// isometric data bunker: a deep solid box of blocks with an uneven top
 const cv=document.getElementById('heap'), g=cv.getContext('2d');
-const N=11, TW=72, TH=36, CH=34, OX=640, OY=360;
-const R=rnd(42), cells=[];
-for(let x=0;x<N;x++) for(let y=0;y<N;y++){
-  const h=1+Math.floor(R()*3)+(R()<.18?1:0);
-  const col=[]; for(let z=0;z<h;z++) col.push(R()<.42?0:(R()<.6?1:2));
-  cells.push({x,y,col});
-}
-const SRC={x:8,y:2}, DST={x:2,y:7};
+const N=10, B=5, TW=104, TH=52, CH=46, OX=640, OY=700;
+const R=rnd(42), Hh=[], Cc=[];
+for(let x=0;x<N;x++){ Hh.push([]); Cc.push([]); for(let y=0;y<N;y++){
+  const e=Math.max(0,Math.min(4, Math.round(1.6+Math.sin(x*.9)+Math.cos(y*.7+x*.3)+(R()-.5)*1.6)));
+  Hh[x].push(B+e); const col=[];
+  for(let z=0;z<B+e;z++){ const v=Math.sin(x*.42+z*.55+1)+Math.cos(y*.38-z*.4)+(R()-.5)*.7; col.push(v>.95?2:(v>-.15?1:0)) }
+  Cc[x].push(col);
+}}
+Cc[3][5][Hh[3][5]-1]=3; Cc[6][7][Hh[6][7]-2]=3; // contaminant blocks
+const SRC={x:7,y:2}, DST={x:2,y:6};
 const iso=(x,y,z)=>[OX+(x-y)*TW/2, OY+(x+y)*TH/2-z*CH];
-function shade(hex,f){const n=parseInt(hex.slice(1),16); let r=n>>16,gg=n>>8&255,b=n&255; r=Math.min(255,r*f)|0; gg=Math.min(255,gg*f)|0; b=Math.min(255,b*f)|0; return `rgb(${r},${gg},${b})`}
-function cube(x,y,z,c,alpha){
+function shade(hex,f){ if(hex[0]!=='#') return hex; const n=parseInt(hex.slice(1),16); let r=n>>16,gg=n>>8&255,b=n&255; r=Math.min(255,r*f)|0; gg=Math.min(255,gg*f)|0; b=Math.min(255,b*f)|0; return `rgb(${r},${gg},${b})`}
+function cube(x,y,z,c,alpha,top=true,left=true,right=true){
   const [a0,a1]=iso(x,y,z+1), [b0,b1]=iso(x+1,y,z+1), [c0,c1]=iso(x+1,y+1,z+1), [d0,d1]=iso(x,y+1,z+1);
   g.globalAlpha=alpha;
-  g.fillStyle=shade(c,1.08); g.beginPath(); g.moveTo(a0,a1); g.lineTo(b0,b1); g.lineTo(c0,c1); g.lineTo(d0,d1); g.closePath(); g.fill();
-  g.fillStyle=shade(c,.78); g.beginPath(); g.moveTo(d0,d1); g.lineTo(c0,c1); g.lineTo(c0,c1+CH); g.lineTo(d0,d1+CH); g.closePath(); g.fill();
-  g.fillStyle=shade(c,.6); g.beginPath(); g.moveTo(c0,c1); g.lineTo(b0,b1); g.lineTo(b0,b1+CH); g.lineTo(c0,c1+CH); g.closePath(); g.fill();
-  g.strokeStyle='rgba(0,0,0,.18)'; g.lineWidth=1.2; g.beginPath(); g.moveTo(a0,a1); g.lineTo(b0,b1); g.lineTo(c0,c1); g.lineTo(d0,d1); g.closePath(); g.stroke();
+  if(top){ g.fillStyle=shade(c,1.1); g.beginPath(); g.moveTo(a0,a1); g.lineTo(b0,b1); g.lineTo(c0,c1); g.lineTo(d0,d1); g.closePath(); g.fill();
+    g.strokeStyle='rgba(0,0,0,.16)'; g.lineWidth=1; g.stroke(); }
+  if(left){ g.fillStyle=shade(c,.8); g.beginPath(); g.moveTo(d0,d1); g.lineTo(c0,c1); g.lineTo(c0,c1+CH); g.lineTo(d0,d1+CH); g.closePath(); g.fill(); g.strokeStyle='rgba(0,0,0,.12)'; g.stroke(); }
+  if(right){ g.fillStyle=shade(c,.62); g.beginPath(); g.moveTo(c0,c1); g.lineTo(b0,b1); g.lineTo(b0,b1+CH); g.lineTo(c0,c1+CH); g.closePath(); g.fill(); g.strokeStyle='rgba(0,0,0,.12)'; g.stroke(); }
   g.globalAlpha=1;
 }
 function cubeAt(cx,cy,c){
   const t=[cx,cy-TH/2], r=[cx+TW/2,cy], b=[cx,cy+TH/2], l=[cx-TW/2,cy];
-  g.fillStyle=shade(c,1.08); g.beginPath(); g.moveTo(...t); g.lineTo(...r); g.lineTo(...b); g.lineTo(...l); g.closePath(); g.fill();
-  g.fillStyle=shade(c,.78); g.beginPath(); g.moveTo(...l); g.lineTo(...b); g.lineTo(b[0],b[1]+CH); g.lineTo(l[0],l[1]+CH); g.closePath(); g.fill();
-  g.fillStyle=shade(c,.6); g.beginPath(); g.moveTo(...b); g.lineTo(...r); g.lineTo(r[0],r[1]+CH); g.lineTo(b[0],b[1]+CH); g.closePath(); g.fill();
+  g.fillStyle=shade(c,1.1); g.beginPath(); g.moveTo(...t); g.lineTo(...r); g.lineTo(...b); g.lineTo(...l); g.closePath(); g.fill();
+  g.fillStyle=shade(c,.8); g.beginPath(); g.moveTo(...l); g.lineTo(...b); g.lineTo(b[0],b[1]+CH); g.lineTo(l[0],l[1]+CH); g.closePath(); g.fill();
+  g.fillStyle=shade(c,.62); g.beginPath(); g.moveTo(...b); g.lineTo(...r); g.lineTo(r[0],r[1]+CH); g.lineTo(b[0],b[1]+CH); g.closePath(); g.fill();
 }
-function diamond(x,y,z,color){
-  const p=[iso(x-.5,y-.5,z),iso(x+1.5,y-.5,z),iso(x+1.5,y+1.5,z),iso(x-.5,y+1.5,z)];
-  g.setLineDash([8,7]); g.strokeStyle=color; g.lineWidth=3; g.beginPath(); p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])); g.closePath(); g.stroke(); g.setLineDash([]);
-  g.globalAlpha=.16; g.fillStyle=color; g.fill(); g.globalAlpha=1;
+function zone(x,y,z,color){ // dashed 3x3 zone on the surface
+  const p=[iso(x-1,y-1,z),iso(x+2,y-1,z),iso(x+2,y+2,z),iso(x-1,y+2,z)];
+  g.setLineDash([9,7]); g.strokeStyle=color; g.lineWidth=3; g.beginPath(); p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])); g.closePath(); g.stroke(); g.setLineDash([]);
+  g.globalAlpha=.22; g.fillStyle=color; g.fill(); g.globalAlpha=1;
 }
 function tag(x,y,text,bg,fg){
-  g.font='600 22px Barlow, sans-serif'; const w=g.measureText(text).width+20;
-  g.fillStyle=bg; g.beginPath(); g.roundRect(x,y-17,w,34,6); g.fill(); g.fillStyle=fg; g.textBaseline='middle'; g.fillText(text,x+10,y+1);
+  g.font='700 28px Barlow, sans-serif'; const w=g.measureText(text).width+24;
+  g.fillStyle=bg; g.beginPath(); g.roundRect(x,y-21,w,42,7); g.fill(); g.fillStyle=fg; g.textBaseline='middle'; g.fillText(text,x+12,y+1);
 }
 // small original spider: two body parts + 8 legs, hanging on a thread
 function spider(c,x,top,y,sc,phase,thread,body){
@@ -512,44 +514,64 @@ function burst(x,y,text){
   g.fillStyle='#10142a'; g.font='44px Bangers, Barlow, sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(text,0,2); g.restore(); g.textAlign='left';
 }
 const SCEN=[
- {tag:'3 rows · needs review', red:false, tick:'Batch: <b>3 records</b> failed validation. Send them to <em>review</em> before loading.'},
- {tag:'duplicate rows 0.97', red:true, tick:'Found: <b style="color:#e5484d">duplicate rows</b>. The pipeline drops them before the <em>load</em> step.'},
- {tag:'schema drift · 1 column', red:false, tick:'Schema: <b>1 new column</b> from source 4. Map it, then <em>validate</em> again.'}];
+ {mode:'move', tick:'Partition skew: <b>15.2k rows</b> in one partition. Move them to the <em>cold zone</em> for an even load.'},
+ {mode:'cap',  tick:'Warehouse capacity: <b>2,850 GB free</b>. Every load updates the data map.'},
+ {mode:'xray', tick:'Found: <b style="color:#e5484d">duplicate rows</b> deep in the load. The pipeline drops them before the <em>load</em> step.'},
+ {mode:'review', tick:'Batch: <b>3 records</b> failed validation. Send them to <em>review</em> before loading.'}];
 let lastSc=-1;
 let T=0, paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function drawHeap(){
-  const K=[css('--k1'),css('--k2'),css('--k3')], wall=css('--wall'), ink=css('--ink'), bg=css('--bg');
+  const K=[css('--k1'),css('--k2'),css('--k3'),'#c9d0dc'], wall=css('--wall'), ink=css('--ink'), A=css('--accent');
+  const sc=SCEN[Math.floor(T/420)%SCEN.length], mode=sc.mode;
   g.clearRect(0,0,cv.width,cv.height);
-  // back walls of the bunker
-  const H=5.2, w=[iso(0,0,0),iso(N,0,0),iso(0,N,0),iso(0,0,H),iso(N,0,H),iso(0,N,H)];
-  g.fillStyle=wall; g.globalAlpha=.55;
-  g.beginPath(); g.moveTo(w[0][0],w[0][1]); g.lineTo(w[1][0],w[1][1]); g.lineTo(w[4][0],w[4][1]); g.lineTo(w[3][0],w[3][1]); g.closePath(); g.fill();
-  g.globalAlpha=.4; g.beginPath(); g.moveTo(w[0][0],w[0][1]); g.lineTo(w[2][0],w[2][1]); g.lineTo(w[5][0],w[5][1]); g.lineTo(w[3][0],w[3][1]); g.closePath(); g.fill(); g.globalAlpha=1;
-  // phase: 0..1 move from SRC to DST and back
-  const ph=(Math.sin(T/90)+1)/2, carry=ph>.5;
-  const sorted=[...cells].sort((a,b)=>(a.x+a.y)-(b.x+b.y)||a.x-b.x);
-  for(const c of sorted){
-    let n=c.col.length;
-    if(c.x===SRC.x&&c.y===SRC.y&&carry) n-=1;
-    for(let z=0;z<n;z++) cube(c.x,c.y,z,K[c.col[z]],1);
-    if(c.x===DST.x&&c.y===DST.y&&ph>.97) cube(c.x,c.y,n,K[1],.9);
+  const H=B+6, w=[iso(0,0,0),iso(N,0,0),iso(0,N,0),iso(0,0,H),iso(N,0,H),iso(0,N,H)];
+  // back walls
+  g.fillStyle=wall; g.globalAlpha=mode==='cap'?.75:.5;
+  g.beginPath(); g.moveTo(...w[0]); g.lineTo(...w[1]); g.lineTo(...w[4]); g.lineTo(...w[3]); g.closePath(); g.fill();
+  g.globalAlpha=mode==='cap'?.6:.35; g.beginPath(); g.moveTo(...w[0]); g.lineTo(...w[2]); g.lineTo(...w[5]); g.lineTo(...w[3]); g.closePath(); g.fill(); g.globalAlpha=1;
+  // moving a block (mode 'move' and 'review')
+  const ph=(Math.sin(T/70)+1)/2, carry=(mode==='move'||mode==='review')&&ph>.5;
+  for(let sum=0; sum<=2*(N-1); sum++) for(let x=Math.max(0,sum-N+1); x<=Math.min(N-1,sum); x++){
+    const y=sum-x; let h=Hh[x][y];
+    if(carry && x===SRC.x && y===SRC.y) h-=1;
+    for(let z=0;z<h;z++){
+      const top=z===h-1, left=(y===N-1)||Hh[x][y+1]<=z, right=(x===N-1)||Hh[x+1][y]<=z;
+      if(!(top||left||right) && mode!=='xray') continue;
+      let alpha=1; if(mode==='xray' && z>=B-1) alpha=Cc[x][y][z]===3?1:.28;
+      cube(x,y,z,K[Cc[x][y][z]],alpha,top||mode==='xray',left||mode==='xray',right||mode==='xray');
+    }
+    if((mode==='move'||mode==='review') && x===DST.x && y===DST.y && ph>.97) cube(x,y,Hh[x][y],K[2],1);
   }
-  const hs=cells.find(c=>c.x===SRC.x&&c.y===SRC.y).col.length, hd=cells.find(c=>c.x===DST.x&&c.y===DST.y).col.length;
-  diamond(SRC.x,SRC.y,hs,K[2]); diamond(DST.x,DST.y,hd,K[1]);
-  const s=iso(SRC.x+.5,SRC.y+.5,hs), d=iso(DST.x+.5,DST.y+.5,hd);
-  const sc=SCEN[Math.floor(T/420)%SCEN.length];
-  tag(s[0]+34,s[1]-8,sc.tag,sc.red?'#e5484d':K[2],sc.red?'#fff':'#1a1203');
-  tag(d[0]-250,d[1]-8,'validated · loaded',K[1],'#fff');
-  // gripper path
-  const k=ph<.5?ph*2:(ph-.5)*2, ease=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-  const gx=carry? s[0]+(d[0]-s[0])*ease : d[0]+(s[0]-d[0])*ease;
-  const low=Math.min(s[1],d[1])-60, gy=low-Math.sin(ease*Math.PI)*60;
+  if(mode==='cap'){ // dashed outline of the whole bunker
+    const t=[iso(0,0,H),iso(N,0,H),iso(N,N,H),iso(0,N,H)];
+    g.setLineDash([10,8]); g.strokeStyle=A; g.lineWidth=2.5; g.beginPath();
+    g.moveTo(...t[0]); g.lineTo(...t[1]); g.lineTo(...t[2]); g.lineTo(...t[3]); g.closePath();
+    g.moveTo(...w[0]); g.lineTo(...t[0]); g.moveTo(...w[1]); g.lineTo(...t[1]); g.moveTo(...w[2]); g.lineTo(...t[3]); g.stroke(); g.setLineDash([]);
+    const q=iso(N,N/2,Hh[N-1][N/2]+1); tag(q[0]-40,q[1]-30,'2,850 GB free',A,css('--accent-ink'));
+    claw(iso(2,0,H)[0],0,iso(2,0,H)[1]-110,1,ink); claw(iso(5,0,H)[0],0,iso(5,0,H)[1]-60,1,ink);
+    return;
+  }
+  if(mode==='xray'){
+    const q=iso(3.5,5.5,Hh[3][5]); tag(q[0]+40,q[1]-20,'duplicate rows 0.97','#e5484d','#fff');
+    claw(iso(3.5,5.5,H)[0],0,iso(3.5,5.5,H)[1]-40,1,ink);
+    return;
+  }
+  const hs=Hh[SRC.x][SRC.y], hd=Hh[DST.x][DST.y];
+  const zs=mode==='move'?A:K[2];
+  zone(SRC.x,SRC.y,hs,zs); zone(DST.x,DST.y,hd,K[0]);
+  const s2=iso(SRC.x+.5,SRC.y+.5,hs), d=iso(DST.x+.5,DST.y+.5,hd);
+  tag(s2[0]-150,s2[1]+70, mode==='move'?'15.2k rows · hot':'3 rows · needs review', zs, '#10142a');
+  tag(d[0]-210,d[1]+20, mode==='move'?'7.4k rows · cold':'validated · loaded', K[0], '#fff');
+  // dashed path between the zones
+  const mx=(s2[0]+d[0])/2, my=Math.min(s2[1],d[1])-150;
+  g.setLineDash([6,8]); g.strokeStyle=A; g.globalAlpha=.7; g.lineWidth=2; g.beginPath(); g.moveTo(s2[0],s2[1]-40); g.quadraticCurveTo(mx,my,d[0],d[1]-40); g.stroke(); g.setLineDash([]); g.globalAlpha=1;
+  const k=ph<.5?ph*2:(ph-.5)*2, ease=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2, tt=carry?ease:1-ease;
+  const gx=(1-tt)*(1-tt)*s2[0]+2*(1-tt)*tt*mx+tt*tt*d[0], gy=(1-tt)*(1-tt)*(s2[1]-80)+2*(1-tt)*tt*(my-40)+tt*tt*(d[1]-80);
   if(carry) cubeAt(gx,gy+44,K[2]);
-  if(ph>.5&&ph<.62) burst(s[0]-40,s[1]-150,'THWIP!');
-  if(ph>.94) burst(d[0]+30,d[1]-150,'LOADED!');
+  if(ph>.5&&ph<.6) burst(s2[0]-30,s2[1]-200,'THWIP!');
+  if(ph>.95) burst(d[0]+20,d[1]-200,'LOADED!');
   claw(gx,0,gy,carry?0:1,ink);
-  // second idle gripper
-  claw(220,0,150+Math.sin(T/60)*10,1,css('--faint'));
+  claw(iso(1,0,H)[0],0,iso(1,0,H)[1]-60+Math.sin(T/60)*10,1,css('--faint'));
 }
 function loop(){ if(paused) return; T++; drawHeap(); const k=Math.floor(T/420)%SCEN.length; if(k!==lastSc){lastSc=k; document.getElementById('tick').innerHTML=SCEN[k].tick} requestAnimationFrame(loop) }
 drawHeap(); if(!paused) requestAnimationFrame(loop);
