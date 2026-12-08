@@ -203,11 +203,11 @@ h2{font-style:italic}
 .pol .ph{aspect-ratio:4 / 3; overflow:hidden; background:#ddd; border-radius:1px}
 .pol img{display:block; width:100%; height:100%; object-fit:cover; pointer-events:none}
 .pol figcaption{font-family:"Caveat", cursive; font-weight:700; font-size:1.35rem; color:#1c1f2e; text-align:center; padding:.4rem .3rem .55rem; line-height:1.15; min-height:2.1em; display:grid; place-items:center}
-.note{background:var(--pop); color:#10142a; padding:1.4rem 1.15rem 1rem; box-shadow:0 10px 24px rgba(0,0,0,.4); border:2px solid #000; display:flex; flex-direction:column}
-.note::before{content:""; position:absolute; top:-13px; left:50%; width:96px; height:26px; transform:translateX(-50%) rotate(-3deg); background:rgba(255,255,255,.55); border:1px solid rgba(0,0,0,.08)}
-.note h4{margin:0 0 .45rem; font-family:var(--comic); font-weight:400; letter-spacing:.05em; font-size:1.45rem; line-height:1.1}
-.note p{font-family:var(--body); font-size:.95rem; line-height:1.45}
-.note small{display:block; margin-top:auto; padding-top:.6rem; font-family:"Caveat", cursive; font-weight:700; font-size:1.3rem; color:#3a3f5c}
+.desk .note{background:var(--pop); color:#10142a; padding:1.4rem 1.15rem 1rem; box-shadow:0 10px 24px rgba(0,0,0,.4); border:2px solid #000; display:flex; flex-direction:column}
+.desk .note::before{content:""; position:absolute; top:-13px; left:50%; width:96px; height:26px; transform:translateX(-50%) rotate(-3deg); background:rgba(255,255,255,.55); border:1px solid rgba(0,0,0,.08)}
+.desk .note h4{margin:0 0 .45rem; font-family:var(--comic); font-weight:400; letter-spacing:.05em; font-size:1.45rem; line-height:1.1}
+.desk .note p{font-family:var(--body); font-size:.95rem; line-height:1.45}
+.desk .note small{display:block; margin-top:auto; padding-top:.6rem; font-family:"Caveat", cursive; font-weight:700; font-size:1.3rem; color:#3a3f5c}
 .sticker{position:absolute; top:-40px; left:-30px; z-index:5; width:84px; height:84px; border-radius:50%; display:grid; place-items:center; text-align:center; background:var(--k2); color:#fff; font-family:var(--comic); font-size:1.1rem; line-height:1; letter-spacing:.05em; border:3px solid #000; box-shadow:4px 4px 0 #000; transform:rotate(-12deg); pointer-events:none}
 @media (max-width:980px){ .desk{grid-template-columns:repeat(2, minmax(0,1fr)); padding:34px 20px} }
 @media (max-width:520px){ .desk{gap:26px 16px; padding:28px 14px} .pol figcaption{font-size:1.15rem} .note h4{font-size:1.25rem} .note p{font-size:.88rem} .sticker{width:76px; height:76px; font-size:1rem; right:-12px} }
